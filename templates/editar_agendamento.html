@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Agendamento</title>
+</head>
+<body>
+    <h1>✏️ Editar Agendamento</h1>
+
+    <form method="POST">
+        <label>Cliente:</label><br>
+        <select name="cliente" required>
+            {% for c in clientes %}
+            <option value="{{ c[0] }}" {% if c[0] == agendamento[1] %}selected{% endif %}>{{ c[1] }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label>Serviço:</label><br>
+        <select name="servico" required>
+            {% for s in servicos %}
+            <option value="{{ s[0] }}" {% if s[0] == agendamento[3] %}selected{% endif %}>{{ s[1] }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label>Data:</label><br>
+        <input type="date" name="data" value="{{ agendamento[2] }}" required><br><br>
+
+        <button type="submit">Salvar</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('agendamentos') }}">⬅ Voltar</a>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Clientes</title>
+</head>
+<body>
+    <h1>👥 Lista de Clientes</h1>
+    <a href="{{ url_for('index') }}">⬅ Voltar</a>
+
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>Veículo</th>
+            <th>Ações</th>
+        </tr>
+        {% for c in clientes %}
+        <tr>
+            <td>{{ c[0] }}</td>
+            <td>{{ c[1] }}</td>
+            <td>{{ c[2] }}</td>
+            <td>{{ c[3] }}</td>
+            <td>
+                <a href="{{ url_for('editar_cliente', id=c[0]) }}">✏️ Editar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>➕ Adicionar Cliente</h2>
+    <form action="{{ url_for('add_cliente') }}" method="POST">
+        <input type="text" name="nome" placeholder="Nome" required>
+        <input type="text" name="telefone" placeholder="Telefone">
+        <input type="text" name="veiculo" placeholder="Veículo">
+        <button type="submit">Salvar</button>
+    </form>
+</body>
+</html>
